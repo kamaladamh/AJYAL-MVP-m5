@@ -1,0 +1,3 @@
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://lbdcssht.ajyal.com.sa/9dhjqlbdcssht.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','dgrzj1a=HQxONDcpT1k8UTAkNDVWSgJVQV1SQgYCSQkZCgIITA8bBV0AAg%3D%3D');</script>
+<!-- End Google Tag Manager -->
