@@ -1,19 +1,52 @@
+# AJYAL static site: Apache config for cPanel (public_html)
+# The old WordPress rewrite block was removed: there is no /wordpress/ install,
+# and it caused every missing path (robots.txt, sitemap.xml, 404s) to return 500.
 
-# BEGIN WordPress
-# The directives (lines) between "BEGIN WordPress" and "END WordPress" are
-# dynamically generated, and should only be modified via WordPress filters.
-# Any changes to the directives between these markers will be overwritten.
+Options -Indexes
+DirectoryIndex index.html index.php
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
-RewriteBase /wordpress/
-RewriteRule ^index\.php$ - [L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /wordpress/index.php [L]
+
+# One canonical host over HTTPS: https://ajyal.com.sa
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://ajyal.com.sa%{REQUEST_URI} [L,R=301,NE]
+
+# /index.html and /ar/index.html -> folder root (only on direct requests, to avoid loops)
+RewriteCond %{THE_REQUEST} \s/+((?:ar/)?)index\.html[\s?] [NC]
+RewriteRule ^ /%1 [L,R=301]
 </IfModule>
 
-# END WordPress
+# Real 404 pages instead of a server error
+ErrorDocument 404 /404.html
+<If "%{REQUEST_URI} =~ m#^/ar/#">
+  ErrorDocument 404 /ar/404.html
+</If>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(html|php)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|jpeg|png|webp|avif|svg|gif|ico|ttf|woff|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/xml .xml
+  AddCharset utf-8 .html .css .js .xml .txt
+</IfModule>
 
 # php -- BEGIN cPanel-generated handler, do not edit
 # Set the “ea-php82” package as the default “PHP” programming language.

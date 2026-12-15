@@ -3,6 +3,10 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/ajyalcom/public_html/
     - /bin/cp -R assets $DEPLOYPATH
-    - /bin/cp index.html $DEPLOYPATH
+    - /bin/cp -R ar $DEPLOYPATH
+    - /bin/cp *.html $DEPLOYPATH
     - /bin/cp contact.php $DEPLOYPATH
-    - /bin/cp README.md $DEPLOYPATH
+    - /bin/cp favicon.ico $DEPLOYPATH
+    - /bin/cp robots.txt $DEPLOYPATH
+    - /bin/cp sitemap.xml $DEPLOYPATH
+    - /bin/cp .htaccess $DEPLOYPATH

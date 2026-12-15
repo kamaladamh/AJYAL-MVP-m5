@@ -2,7 +2,7 @@ import { access, readFile, readdir } from "node:fs/promises";
 import { extname, resolve } from "node:path";
 
 const root = resolve(".");
-const htmlFiles = (await readdir(root)).filter((file) => extname(file) === ".html");
+const htmlFiles = (await readdir(root)).filter((file) => extname(file) === ".html" && file !== "404.html");
 const mainPages = new Set([
   "index.html",
   "BIPV-Solar-products.html",
