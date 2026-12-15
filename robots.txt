@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /contact.php
+Disallow: /tools/
+Disallow: /i18n/
+
+Sitemap: https://ajyal.com.sa/sitemap.xml

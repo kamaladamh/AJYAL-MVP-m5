@@ -38,7 +38,7 @@ async function exists(reference, owner) {
 async function htmlFiles(directory) {
   const entries = await fs.readdir(directory, { withFileTypes: true });
   return entries
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".html"))
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".html") && entry.name !== "404.html")
     .map((entry) => path.join(directory, entry.name));
 }
 

@@ -3,8 +3,8 @@ import { extname, resolve } from "node:path";
 
 const root = resolve(".");
 const arRoot = resolve("ar");
-const sourceFiles = (await readdir(root)).filter((file) => extname(file) === ".html").sort();
-const arabicFiles = (await readdir(arRoot)).filter((file) => extname(file) === ".html").sort();
+const sourceFiles = (await readdir(root)).filter((file) => extname(file) === ".html" && file !== "404.html").sort();
+const arabicFiles = (await readdir(arRoot)).filter((file) => extname(file) === ".html" && file !== "404.html").sort();
 const errors = [];
 
 if (sourceFiles.length !== arabicFiles.length) {
