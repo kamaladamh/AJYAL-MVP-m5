@@ -1,0 +1,203 @@
+@font-face {
+  font-family: "Noto Kufi Arabic";
+  src: url("../fonts/noto-kufi-arabic/NotoKufiArabic-VariableFont_wght.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+html[dir="rtl"] {
+  --font-arabic: "Noto Kufi Arabic", Tahoma, "Segoe UI", Arial, sans-serif;
+  --font-display: var(--font-arabic);
+  --font-body: var(--font-arabic);
+  scroll-padding-top: 82px;
+}
+
+html[dir="rtl"] body {
+  direction: rtl;
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.75;
+  text-align: right;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] strong,
+html[dir="rtl"] .section-label,
+html[dir="rtl"] .btn,
+html[dir="rtl"] .nav-links a,
+html[dir="rtl"] .nav-cta,
+html[dir="rtl"] .language-switch,
+html[dir="rtl"] .service-index,
+html[dir="rtl"] .product-sheet-kicker,
+html[dir="rtl"] .product-sheet-code,
+html[dir="rtl"] .project-sheet-kicker,
+html[dir="rtl"] .project-sheet-code {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2 {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+html[dir="rtl"] h3,
+html[dir="rtl"] strong,
+html[dir="rtl"] .nav-links a,
+html[dir="rtl"] .nav-cta,
+html[dir="rtl"] .btn,
+html[dir="rtl"] .section-label,
+html[dir="rtl"] .product-sheet-kicker,
+html[dir="rtl"] .product-sheet-code,
+html[dir="rtl"] .project-sheet-kicker,
+html[dir="rtl"] .project-sheet-code {
+  font-weight: 600;
+}
+
+html[dir="rtl"] p,
+html[dir="rtl"] li,
+html[dir="rtl"] dd,
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea {
+  font-weight: 400;
+}
+
+html[dir="rtl"] .lead,
+html[dir="rtl"] .section-lead,
+html[dir="rtl"] .trial-lead {
+  line-height: 1.85;
+}
+
+html[dir="rtl"] .nav-links {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+html[dir="rtl"] .section-label span {
+  transform-origin: right;
+}
+
+html[dir="rtl"] .compare-card,
+html[dir="rtl"] .service-capability,
+html[dir="rtl"] .service-feature-copy,
+html[dir="rtl"] .process-card,
+html[dir="rtl"] .tech-card,
+html[dir="rtl"] .product-info-stack,
+html[dir="rtl"] .project-info-stack,
+html[dir="rtl"] .contact-direct-intro,
+html[dir="rtl"] .lead-form,
+html[dir="rtl"] .footer-grid {
+  text-align: right;
+}
+
+html[dir="rtl"] .impact-connector {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .impact-node-label,
+html[dir="rtl"] .impact-life,
+html[dir="rtl"] .service-text-link,
+html[dir="rtl"] .product-review-button,
+html[dir="rtl"] .contact-direct-jump {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+html[dir="rtl"] .impact-area-badge {
+  right: auto;
+  left: 5%;
+}
+
+html[dir="rtl"] .impact-facade-stage i:nth-of-type(1) { right: auto; left: 22%; }
+html[dir="rtl"] .impact-facade-stage i:nth-of-type(2) { right: auto; left: 17%; }
+html[dir="rtl"] .impact-facade-stage i:nth-of-type(3) { right: auto; left: 12%; }
+
+html[dir="rtl"] .impact-life {
+  right: auto;
+  left: clamp(22px, 3vw, 38px);
+}
+
+html[dir="rtl"] .impact-node-carbon::after {
+  right: auto;
+  left: -60px;
+}
+
+html[dir="rtl"] .service-feature-copy {
+  border-right: 1px solid rgba(13, 13, 13, 0.1);
+  border-left: 0;
+}
+
+html[dir="rtl"] .service-proof-list div,
+html[dir="rtl"] .project-fact-grid div,
+html[dir="rtl"] .product-accordion dl div,
+html[dir="rtl"] .contact-direct-list div {
+  direction: rtl;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] a[href^="mailto:"],
+html[dir="rtl"] a[href^="tel:"],
+html[dir="rtl"] .product-sheet-code,
+html[dir="rtl"] .project-sheet-code,
+html[dir="rtl"] .product-power-card strong,
+html[dir="rtl"] .project-fact-grid dd {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .route-tab {
+  text-align: right;
+}
+
+html[dir="rtl"] .catalogue-summary,
+html[dir="rtl"] .catalogue-detail,
+html[dir="rtl"] .product-option,
+html[dir="rtl"] .product-related-card,
+html[dir="rtl"] .project-related-card {
+  text-align: right;
+}
+
+html[dir="rtl"] .catalogue-toggle::after,
+html[dir="rtl"] .product-review-button::after {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .footer-grid > div:first-child,
+html[dir="rtl"] .footer-grid > div:last-child {
+  text-align: right;
+}
+
+@media (max-width: 1180px) {
+  html[dir="rtl"] .language-switch {
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  html[dir="rtl"] .service-feature-copy {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  html[dir="rtl"] .impact-connector {
+    transform: none;
+  }
+
+  html[dir="rtl"] .impact-area-badge {
+    left: 5%;
+  }
+}
