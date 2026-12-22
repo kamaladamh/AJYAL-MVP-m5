@@ -366,7 +366,7 @@
           setRoute("SolarCheck");
         })
         .catch(function (error) {
-          showStatus(error.message || (isArabic ? "تعذر إرسال الطلب. يرجى التواصل عبر sales@ajyal.com.sa." : "Unable to send request. Please email sales@ajyal.com.sa."), true);
+          showStatus(error.message || (isArabic ? "تعذر إرسال الطلب. يرجى التواصل عبر form@ajyal.com.sa." : "Unable to send request. Please email form@ajyal.com.sa."), true);
         });
     });
   }

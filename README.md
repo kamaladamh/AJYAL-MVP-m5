@@ -28,7 +28,7 @@ Upload the repository contents to a PHP-enabled cPanel web root, or configure cP
 Before launch, open `contact.php` and confirm:
 
 ```php
-$recipient_email = 'sales@ajyal.com.sa';
+$recipient_email = 'form@ajyal.com.sa';
 ```
 
 The form uses PHP `mail()`. Deliverability depends on the hosting account mail configuration. Google Analytics is configured once in `assets/js/analytics.js`.

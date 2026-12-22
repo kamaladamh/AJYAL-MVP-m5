@@ -1,5 +1,5 @@
 <?php
-$recipient_email = 'sales@ajyal.com.sa';
+$recipient_email = 'form@ajyal.com.sa';
 $site_name = 'AJYAL Website';
 
 function wants_json() {
@@ -86,7 +86,7 @@ $headers = array(
 
 $sent = mail($recipient_email, $subject, $body, implode("\r\n", $headers));
 if (!$sent) {
-    respond(false, 'Unable to send request. Please email sales@ajyal.com.sa directly.', 500);
+    respond(false, 'Unable to send request. Please email form@ajyal.com.sa directly.', 500);
 }
 
 respond(true, 'Request received. The right AJYAL specialist will be in touch within one business day.');
